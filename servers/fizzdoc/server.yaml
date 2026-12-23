@@ -1,0 +1,36 @@
+name: fizzdoc
+image: mcp/fizzdoc
+type: server
+meta:
+  category: productivity
+  tags:
+    - productivity
+    - pdf
+    - audio
+    - office
+    - images
+about:
+  title: Fizzdoc
+  description: Merge, split, compress and protect PDFs, cut and join audio, convert Office files and spreadsheets, and resize or clean photos. Files stay on your computer.
+  icon: https://fizzdoc.com/apple-touch-icon.png
+source:
+  project: https://github.com/kingrishabdugar/fizzdoc
+  commit: c834f4c0c9875a629d5b0684c6eaebb6f0b354d6
+  dockerfile: mcp/Dockerfile
+run:
+  volumes:
+    - "{{fizzdoc.paths|volume|into}}"
+  disableNetwork: true
+config:
+  description: The folders Fizzdoc may read files from and save new files to
+  parameters:
+    type: object
+    properties:
+      paths:
+        type: array
+        items:
+          type: string
+        default:
+          - /Users/local-test
+    required:
+      - paths
